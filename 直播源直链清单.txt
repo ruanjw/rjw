@@ -1,6 +1,8 @@
-我的直播源直链清单（源文件：2026new.txt）
-清单最后更新：2026-11-11 19:30
+我的直播源直链清单
+清单最后更新：2026-12-28 13:08
 （自 2026-11-11 起统一改用 2026new.txt；旧文件 ahyd2026_hd_strict_genre.txt 已停用）
+
+【一、继文直播源 2026new.txt —— 四站同步 5 条外链】
 
 1. Gitee（国内直连，最快最稳）
 https://gitee.com/ruanjw/rjw/raw/master/2026new.txt
@@ -18,6 +20,19 @@ https://raw.githubusercontent.com/ruanjw/rjw/main/2026new.txt
 https://ghproxy.net/https://raw.githubusercontent.com/ruanjw/rjw/main/2026new.txt
 
 TV 端（继文直播）默认配置建议：优先用 1（Gitee）或 2（Cloudflare Pages），3 作备选，4/5 留给境外或代理环境。
+
+【二、pyapk/1 仓库 zby 清单 —— Cloudflare Pages 实时反代（2026-12-28 新增）】
+
+6. Cloudflare Pages 反代（国内直连，实时回源 GitHub，上游更新自动跟随）
+https://rjw-54n.pages.dev/zby
+
+- 反代目标：https://raw.githubusercontent.com/pyapk/1/refs/heads/main/zby
+- 实现：rjw Pages 项目部署目录 _worker.js（Pages Functions 高级模式）
+- 同源别名：https://rjw-54n.pages.dev/zby.txt
+- 通用反代格式：https://rjw-54n.pages.dev/proxy/<任意http(s)地址>
+  例：https://rjw-54n.pages.dev/proxy/https://mpimg.cn/down.php/5b9d4e3c635097bee222c101d3b31925.js
+- 其余路径由 env.ASSETS 透传，不影响上述 5 条外链及 2026new.txt
+- 实测：HTTP 200，169,164 字节，SHA1 65606abe...a4a0，与上游 zby 逐字节一致；缓存 max-age=300（约 5 分钟）
 
 本清单文件自身的获取地址（便于换设备/换人时直接取这份清单）：
 Gitee：https://gitee.com/ruanjw/rjw/raw/master/%E7%9B%B4%E6%92%AD%E6%BA%90%E7%9B%B4%E9%93%BE%E6%B8%85%E5%8D%95.txt
